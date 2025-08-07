@@ -1,0 +1,6 @@
+1. Mediapipe ( trong file skeleton/skeleton.txt)
+    - định vị 21 điểm
+    - vẽ các đoạn từ các điểm
+2. phép tích chập (Mạng neural.docx)
+3. phép gộp: lấy max của mỗi vùng 2x2
+4. Sử dụng hình học để hiệu chỉnh kết quả: sử dụng landmark và khoảng cách euclidean

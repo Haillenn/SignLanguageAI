@@ -1,0 +1,19 @@
+Quy trình thực tế của vẽ landmark
+1. Camera được mở để thu hình
+2. Sử dụng Hand Detector của cvzone để phát hiện tay và bắt landmark - 21 điểm đặc trưng của tay (được thu từ thư viện mediapipe hand)
+3. từ các điểm landmark có tọa độ (x,y) sẽ được lưu vào pts[i]
+4. Vẽ các đường thẳng nối giữa các landmark theo thứ tự định trước
+5. Dùng cv2.line() và cv2.circle() để vẽ skeleton tay lên nền trắng
+
+Công thức toán học: Đơn giản sử dụng quy tắc một đường thẳg giữa 2 điểm khi biết tọa độ
+
+*** Về thư viện mediapipe được thực hiện thông qua 2 bước để phát hiện được 21 điểm trên bàn tay ***
+Về bước 1: Dalm Detection Model - BlazePalm
+- Họ dùng mạng CNN để xây dựng lên model phát hiện vùng bàn tay như 1 bounding box
+Bước 2: Hand landmark model
+- tìm được bàn tay sau đó sử dụng thêm 1 mạng CNN nữa để dự đoán ra 21 landmark
+- output cuối cùng là 21 điểm
+
+
+- Ảnh minh họa các bước thực hiện vẽ skeleton: minhhoaskeleton.png
+- Ảnh minh họa các 21 điểm bàn tay: pts_exp_img.png
